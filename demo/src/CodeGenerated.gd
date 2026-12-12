@@ -8,7 +8,6 @@ func _ready() -> void:
 	terrain = await create_terrain()
 
 func create_terrain() -> Terrain3D:
-	
 	# Create textures
 	var green_gr := Gradient.new()
 	green_gr.set_color(0, Color.from_hsv(100./360., .35, .3))
@@ -49,17 +48,18 @@ func create_terrain() -> Terrain3D:
 	for x in img.get_width():
 		for y in img.get_height():
 			var height = 0
+			Color.BLUE
 			if (isInside(points, Vector2(x - 1024, y - 1024))):
-				height = 1
+				height = 10
 			img.set_pixel(x, y, Color(height, height, height));
 	terrain.region_size = 1024
-	terrain.data.import_images([img, null, null], Vector3(-1024, 0, -1024), 0.0, 150.0)
+	terrain.data.import_images([img, null, null], Vector3(-1024, 0, -1024), 0.0, 1.0)
 	return terrain
 
 func isInside(points, point) -> bool:
 	for i in range(len(points)):
 		var cp1 = crossProduct(points[i] - point, points[(i + 1) % len(points)] - point)
-		var cp2 = crossProduct(points[(i + 1) % len(points)] - point, points[(i + 2) % len(points)] - point)            
+		var cp2 = crossProduct(points[(i + 1) % len(points)] - point, points[(i + 2) % len(points)] - point)
 		if(cp1 * cp2 < 0):
 			return false
 	return true

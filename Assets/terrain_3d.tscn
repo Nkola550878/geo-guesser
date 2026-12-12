@@ -3,6 +3,15 @@
 [ext_resource type="PackedScene" uid="uid://domhm87hbhbg1" path="res://demo/components/Player.tscn" id="1_3hqy8"]
 [ext_resource type="Script" uid="uid://dakis6gu8b7nm" path="res://demo/src/CodeGenerated.gd" id="1_po54o"]
 [ext_resource type="PackedScene" uid="uid://bb2lp50sjndus" path="res://demo/components/Environment.tscn" id="2_ggx82"]
+[ext_resource type="Shader" uid="uid://lcsvafwrlm31" path="res://Assets/Scriptes/Shaders/waterShader.gdshader" id="4_jvagr"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jvagr"]
+render_priority = 0
+shader = ExtResource("4_jvagr")
+shader_parameter/waterColor = Vector3(0, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_fwv7w"]
+material = SubResource("ShaderMaterial_jvagr")
 
 [node name="CodeGenerated" type="Node" unique_id=119221487]
 script = ExtResource("1_po54o")
@@ -11,3 +20,7 @@ script = ExtResource("1_po54o")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 200, 0)
 
 [node name="Environment" parent="." unique_id=1975861700 instance=ExtResource("2_ggx82")]
+
+[node name="Plane" type="MeshInstance3D" parent="." unique_id=1820845871]
+transform = Transform3D(1024, 0, 0, 0, 1024, 0, 0, 0, 1024, 0, 9.99, 0)
+mesh = SubResource("PlaneMesh_fwv7w")
